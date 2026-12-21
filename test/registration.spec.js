@@ -12,12 +12,12 @@ async function register(page, { final, approved, credits }) {
   await page.getByRole('button', { name: 'Register' }).click();
 }
 
-test('TC-06: approved final-semester student can register 11 credits', async ({ page }) => {
+test('TC-07: approved final-semester student can register 11 credits', async ({ page }) => {
   await register(page, { final: true, approved: true, credits: '11' });
   await expect(page.getByRole('status')).toHaveText('Registration successful');
 });
 
-test('TC-07: unapproved final-semester student cannot register 11 credits', async ({ page }) => {
+test('TC-08: unapproved final-semester student cannot register 11 credits', async ({ page }) => {
   await register(page, { final: true, approved: false, credits: '11' });
   await expect(page.getByRole('status')).toHaveText(
     'Fewer than 12 requires final semester and advisor approval');
