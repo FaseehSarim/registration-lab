@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<h1>Course Registration</h1>
+<label><input type="checkbox" id="final"> Final semester</label><br>
+<label><input type="checkbox" id="approved"> Advisor approval</label><br>
+<label>Credit hours <input type="number" id="credits" min="1"></label>
+<button id="btn">Register</button>
+<p id="msg" role="status"></p>
+<script>
+  const el = id => document.getElementById(id);
+  el('btn').onclick = () => {
+    const c = Number(el('credits').value);
+    let msg = 'Registration successful';
+    if (!Number.isInteger(c) || c < 1) msg = 'Credit hours must be a positive whole number';
+    else if (c > 18) msg = 'Maximum is 18 credit hours';
+    else if (c < 12 && !(el('final').checked && el('approved').checked))
+      msg = 'Fewer than 12 requires final semester and advisor approval';
+    el('msg').textContent = msg;
+  };
+</script>
